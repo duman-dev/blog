@@ -1,0 +1,25 @@
+# Site ayarları
+title: duman
+description: Yarım yamalak düşünceler, notlar ve projeler.
+author: duman
+lang: tr
+
+# GitHub'da "blog" adlı bir repo açarsan adres duman-dev.github.io/blog olur.
+# Kullanıcı sitesine (duman-dev.github.io reposu) koyarsan baseurl'i "" yap.
+url: "https://duman-dev.github.io"
+baseurl: "/blog"
+
+permalink: /:year/:month/:day/:title/
+timezone: Europe/Istanbul
+
+plugins:
+  - jekyll-feed
+
+feed:
+  path: feed.xml
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

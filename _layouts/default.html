@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'tr' }}">
+<head>
+  {%- include head.html -%}
+</head>
+<body>
+  <div class="wrap">
+    {%- include header.html -%}
+    <main>
+      {{ content }}
+    </main>
+    <footer class="site-footer">
+      <span>© {{ site.time | date: '%Y' }} {{ site.author | escape }}</span>
+      <span><a href="{{ '/feed.xml' | relative_url }}">rss</a></span>
+    </footer>
+  </div>
+  <script>
+    document.querySelector('.theme-toggle').addEventListener('click', function () {
+      var root = document.documentElement;
+      var dark = root.dataset.theme
+        ? root.dataset.theme === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
